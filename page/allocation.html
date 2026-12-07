@@ -499,7 +499,12 @@
 
             <div class="form-group">
                 <label>Admin/Secretary Name:</label>
-                <input type="text" id="inAdminName" value=" Nwite Nkechi Favour" oninput="updateDocument()">
+                <input type="text" id="inAdminName" value="Nwite Nkechi Favour" oninput="updateDocument()">
+            </div>
+
+            <div class="form-group">
+                <label>Admin/Secretary Title:</label>
+                <input type="text" id="inAdminTitle" value="SECRETARY / ADMIN" oninput="updateDocument()">
             </div>
 
             <div class="form-group">
@@ -508,6 +513,16 @@
                     <canvas id="sigCanvas" width="320" height="90"></canvas>
                 </div>
                 <button type="button" style="margin-top:4px; font-size:0.75rem; padding:3px 8px; cursor:pointer;" onclick="clearAdminSig()">Clear Signature</button>
+            </div>
+
+            <div class="form-group">
+                <label>Chairman Name:</label>
+                <input type="text" id="inChairmanName" value="EGBUNIKE FRANCISCA" oninput="updateDocument()">
+            </div>
+
+            <div class="form-group">
+                <label>Chairman Title:</label>
+                <input type="text" id="inChairmanTitle" value="HOD, ADMIN / CHAIRMAN" oninput="updateDocument()">
             </div>
         </div>
 
@@ -594,16 +609,16 @@
                         <!-- ADMIN / SECRETARY -->
                         <div class="sig-block">
                             <img id="outAdminSigImg" class="sig-image" style="display:none;" alt="Admin Signature">
-                            <div class="sig-line" id="outAdminName"> Nwite Nkechi Favour</div>
-                            <div class="sig-role">SECRETARY / ADMIN</div>
+                            <div class="sig-line" id="outAdminName">Nwite Nkechi Favour</div>
+                            <div class="sig-role" id="outAdminTitle">SECRETARY / ADMIN</div>
                         </div>
 
                         <!-- CHAIRMAN SIGNATURE & STAMP -->
                         <div class="sig-block">
                             <!-- CHAIRMAN PRE-LOADED SIGNATURE -->
                             <img src="../signature.png" class="sig-image" alt="Chairman Signature">
-                            <div class="sig-line">EGBUNIKE FRANCISCA</div>
-                            <div class="sig-role">HOD, ADMIN / CHAIRMAN</div>
+                            <div class="sig-line" id="outChairmanName">EGBUNIKE FRANCISCA</div>
+                            <div class="sig-role" id="outChairmanTitle">HOD, ADMIN / CHAIRMAN</div>
 
                             <!-- DYNAMIC STAMP SEAL -->
                             <div class="stamp-seal">
@@ -685,6 +700,9 @@
             const plotDetails = document.getElementById("inPlotDetails").value;
             const allocDate = document.getElementById("inAllocDate").value;
             const adminName = document.getElementById("inAdminName").value;
+            const adminTitle = document.getElementById("inAdminTitle").value;
+            const chairmanName = document.getElementById("inChairmanName").value;
+            const chairmanTitle = document.getElementById("inChairmanTitle").value;
 
             // Update Text Elements
             document.getElementById("outRefNoText").innerText = refNo;
@@ -697,6 +715,9 @@
             document.getElementById("outPlotDetails").innerText = plotDetails;
             document.getElementById("outAllocDate").innerText = allocDate;
             document.getElementById("outAdminName").innerText = adminName;
+            document.getElementById("outAdminTitle").innerText = adminTitle;
+            document.getElementById("outChairmanName").innerText = chairmanName;
+            document.getElementById("outChairmanTitle").innerText = chairmanTitle;
 
             // Update QR Code Content (Encodes Ref No & Client Name)
             const qrText = `ALLOCATION VERIFIED\nRef: ${refNo}\nClient: ${clientName}\nEstate: ${estateName}\nPlot: ${plotDetails}`;

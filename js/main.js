@@ -1,5 +1,5 @@
 /* =========================================================
-   URBAN EDGE REAL ESTATE - MAIN JAVASCRIPT
+   URBANEDGE REAL ESTATE - MAIN JAVASCRIPT
 ========================================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -194,3 +194,288 @@ function hideLoader() {
     showIfitePopup(); // <--- CALL IT HERE DIRECTLY WHEN LOADER FINISHES
 }
 */
+
+/* ==========================================
+   UrbanEdge Real Estate PRELOADER CONTROLLER
+========================================== */
+(() => {
+  const loader = document.getElementById("graciousLoader");
+  if (!loader) return;
+
+  const startTime = Date.now();
+  const minimumDisplayTime = 1000;
+  const maximumDisplayTime = 10000;
+  let finished = false;
+
+  function hideLoader() {
+    if (finished) return;
+    finished = true;
+
+    const elapsed = Date.now() - startTime;
+    const remaining = Math.max(0, minimumDisplayTime - elapsed);
+
+    setTimeout(() => {
+      loader.classList.add("loader-hidden");
+      loader.setAttribute("aria-hidden", "true");
+      setTimeout(() => loader.remove(), 900);
+    }, remaining);
+  }
+
+  if (document.readyState === "complete") {
+    hideLoader();
+  } else {
+    window.addEventListener("load", hideLoader, { once: true });
+  }
+
+  setTimeout(hideLoader, maximumDisplayTime);
+})();
+
+document.addEventListener("DOMContentLoaded", function () {
+  const overlay = document.getElementById("goSpinOverlay");
+  const closeBtn = document.getElementById("goSpinClose");
+  const spinBtn = document.getElementById("goSpinBtn");
+  const winBox = document.getElementById("goWinBox");
+  const winPrizeText = document.getElementById("goWinPrizeText");
+  const claimWaBtn = document.getElementById("goClaimWaBtn");
+  const canvas = document.getElementById("goWheelCanvas");
+  const wheelRotator = document.getElementById("goWheelRotator");
+  const wheelIcons = document.getElementById("goWheelIcons");
+  const wheelWrap = overlay.querySelector(".go-wheel-wrap");
+  const balloonLayer = document.getElementById("goBalloonLayer");
+  const ctx = canvas.getContext("2d");
+
+  const CLAIM_WHATSAPP_NUMBER = "2349011157594";
+  const VERIFY_WHATSAPP_NUMBER = "2348113232008";
+
+  // 6 Slices — 50% Party Invite, 10% each for the other 5 gifts (Total = 1.00)
+  const slices = [
+    {
+      label: "Year Fiesta\nInvite Card",
+      fullName: "End-of-Year Fiesta VIP Invitation Card",
+      icon: "🎟️",
+      weight: 0.50,
+      color: "#b91c1c",
+      text: "#ffffff"
+    },
+    {
+      label: "Food\nItems",
+      fullName: "Festive Food Items Package",
+      icon: "🎁",
+      weight: 0.10,
+      color: "#047857",
+      text: "#ffffff"
+    },
+    {
+      label: "Recharge\nCard",
+      fullName: "Instant Airtime Recharge Card",
+      icon: "📱",
+      weight: 0.10,
+      color: "#d97706",
+      text: "#ffffff"
+    },
+    {
+      label: "Cash\nPrize",
+      fullName: "Instant Cash Prize",
+      icon: "💵",
+      weight: 0.10,
+      color: "#1e3a8a",
+      text: "#ffffff"
+    },
+    {
+      label: "Solar\nRefrigerator",
+      fullName: "Brand New Solar Refrigerator",
+      icon: "❄️",
+      weight: 0.10,
+      color: "#0f766e",
+      text: "#ffffff"
+    },
+    {
+      label: "Solar\nFan",
+      fullName: "Rechargeable Solar Fan",
+      icon: "🌀",
+      weight: 0.10,
+      color: "#7c2d12",
+      text: "#ffffff"
+    }
+  ];
+
+  const sliceCount = slices.length;
+  const arc = (2 * Math.PI) / sliceCount;
+  const degPerSlice = 360 / sliceCount; // 60deg
+  const radius = canvas.width / 2;
+
+  // Draw the wheel & place CSS-animated gift icons on each slice
+  function drawWheel() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    wheelIcons.innerHTML = "";
+
+    for (let i = 0; i < sliceCount; i++) {
+      const angle = i * arc;
+      ctx.beginPath();
+      ctx.fillStyle = slices[i].color;
+      ctx.moveTo(radius, radius);
+      ctx.arc(radius, radius, radius, angle, angle + arc);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.save();
+      ctx.translate(radius, radius);
+      ctx.rotate(angle + arc / 2);
+      ctx.textAlign = "right";
+      ctx.fillStyle = slices[i].text;
+      ctx.font = "bold 10.5px system-ui, sans-serif";
+
+      const lines = slices[i].label.split("\n");
+      lines.forEach((line, idx) => {
+        const yOffset = (idx - (lines.length - 1) / 2) * 13;
+        ctx.fillText(line, radius - 42, yOffset + 4);
+      });
+      ctx.restore();
+
+      const midDeg = i * degPerSlice + degPerSlice / 2;
+      const iconBadge = document.createElement("div");
+      iconBadge.className = "go-slice-icon";
+      iconBadge.style.setProperty("--angle", `${midDeg}deg`);
+      iconBadge.style.setProperty("--delay", `${(i * 0.25).toFixed(2)}s`);
+      iconBadge.innerHTML = `<span>${slices[i].icon}</span>`;
+      wheelIcons.appendChild(iconBadge);
+    }
+  }
+
+  drawWheel();
+
+  // Weighted random picker (50% Year Fiesta Invite, 10% each for the other 5 gifts)
+  function pickWeightedSliceIndex() {
+    const rand = Math.random();
+    let cumulative = 0;
+    for (let i = 0; i < slices.length; i++) {
+      cumulative += slices[i].weight;
+      if (rand < cumulative) {
+        return i;
+      }
+    }
+    return 0;
+  }
+
+  // Show once per session
+  if (!sessionStorage.getItem("ueSpinSeen_20261209")) {
+    setTimeout(() => {
+      overlay.hidden = false;
+      requestAnimationFrame(() => overlay.classList.add("active"));
+      sessionStorage.setItem("ueSpinSeen_20261209", "1");
+    }, 6500);
+  }
+
+  function closeSpinPopup() {
+    overlay.classList.remove("active");
+    setTimeout(() => {
+      overlay.hidden = true;
+    }, 350);
+  }
+
+  closeBtn.addEventListener("click", closeSpinPopup);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) closeSpinPopup();
+  });
+
+  // Balloon celebration generator
+  function launchBalloons() {
+    const colors = ["#ef4444", "#10b981", "#f59e0b", "#3b82f6", "#ec4899", "#eab308"];
+    for (let i = 0; i < 28; i++) {
+      const balloon = document.createElement("div");
+      balloon.className = "go-balloon";
+      balloon.style.left = Math.random() * 94 + "vw";
+      balloon.style.backgroundColor = colors[i % colors.length];
+      balloon.style.setProperty("--dur", (3.6 + Math.random() * 2.2).toFixed(2) + "s");
+      balloon.style.setProperty("--sway", (Math.random() * 44 - 22).toFixed(0) + "px");
+      balloon.style.animationDelay = (Math.random() * 0.9).toFixed(2) + "s";
+      balloonLayer.appendChild(balloon);
+
+      setTimeout(() => balloon.remove(), 6500);
+    }
+  }
+
+  // Spin logic — lands cleanly on the randomly selected weighted slice
+  let hasSpun = false;
+  let wonPrizeName = slices[0].fullName;
+
+  spinBtn.addEventListener("click", function () {
+    if (hasSpun) return;
+    hasSpun = true;
+    spinBtn.disabled = true;
+    spinBtn.textContent = "Spinning...";
+
+    const winningIndex = pickWeightedSliceIndex();
+    const wonSlice = slices[winningIndex];
+    wonPrizeName = wonSlice.fullName;
+
+    const sliceCenterDeg = winningIndex * degPerSlice + degPerSlice / 2;
+    const randomOffsetWithinSlice = (Math.random() - 0.5) * 24;
+    const landingAngle = (270 - sliceCenterDeg + randomOffsetWithinSlice + 360) % 360;
+    const fullSpins = 6 * 360;
+    const targetAngle = fullSpins + landingAngle;
+
+    wheelRotator.style.transform = `rotate(${targetAngle}deg)`;
+
+    setTimeout(() => {
+      winPrizeText.textContent = `${wonSlice.icon} ${wonSlice.fullName}`;
+      const waText = encodeURIComponent(
+        `Merry Christmas UrbanEdge Real Estate! I just spun your website wheel and won: ${wonSlice.fullName}! How can I claim it?`
+      );
+      claimWaBtn.href = `https://wa.me/${CLAIM_WHATSAPP_NUMBER}?text=${waText}`;
+
+      spinBtn.style.display = "none";
+      wheelWrap.hidden = true;
+      winBox.classList.add("show");
+      launchBalloons();
+    }, 4700);
+  });
+
+  // Send the visitor's phone number to the single verification contact
+  const smsForm = document.getElementById("goSmsLeadForm");
+  const phoneInput = document.getElementById("goVisitorPhone");
+  const statusText = document.getElementById("goSmsStatus");
+
+  if (smsForm) {
+    smsForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      let raw = phoneInput.value.trim().replace(/\s+/g, "");
+
+      if (raw.startsWith("0") && raw.length === 11) {
+        raw = "+234" + raw.slice(1);
+      } else if (raw.startsWith("234") && raw.length === 13) {
+        raw = "+" + raw;
+      }
+
+      if (!/^\+234\d{10}$/.test(raw)) {
+        statusText.style.color = "#b91c1c";
+        statusText.textContent = "Please enter a valid 11-digit Nigerian phone number.";
+        return;
+      }
+
+      const verificationMessage = encodeURIComponent(
+        `UrbanEdge Real Estate — Prize SMS Verification (08113232008)\n` +
+        `Winner Phone: ${raw}\n` +
+        `Won Reward: ${wonPrizeName}\n` +
+        `Message: Congratulations from UrbanEdge Real Estate! Please verify my phone number and send SMS confirmation for my won "${wonPrizeName}".`
+      );
+      const verificationUrl =
+        `https://wa.me/${VERIFY_WHATSAPP_NUMBER}?text=${verificationMessage}`;
+
+      window.open(verificationUrl, "_blank", "noopener");
+
+      statusText.style.color = "#047857";
+      statusText.textContent = "✅ Opening WhatsApp for 08113232008. ";
+      const fallbackLink = document.createElement("a");
+      fallbackLink.href = verificationUrl;
+      fallbackLink.target = "_blank";
+      fallbackLink.rel = "noopener";
+      fallbackLink.style.cssText =
+        "color:#0f172a;font-weight:700;text-decoration:underline;";
+      fallbackLink.textContent = "Tap here if it doesn't open.";
+      statusText.appendChild(fallbackLink);
+
+      phoneInput.value = "";
+    });
+  }
+});

@@ -1,5 +1,5 @@
 /* =========================================================
-   URBAN EDGE REAL ESTATE
+   URBANEDGE REAL ESTATE
    PREMIUM LOADER JAVASCRIPT
 ========================================================= */
 
@@ -79,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         {
             progress: 100,
-            text: "WELCOME TO URBANEGDGE"
+            text: "WELCOME TO URBANEDGE"
         }
 
     ];
@@ -249,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         /*
          * Allow the visitor to see
-         * "WELCOME TO URBAN EDGE"
+         * "WELCOME TO URBANEDGE"
          */
 
         setTimeout(() => {

@@ -154,7 +154,7 @@ emailBtn?.addEventListener("click", function () {
   const recipient = "urbanegdge@gmail.com"; 
   const subject = `Realtor Registration - ${activeData.applicationNumber}`;
   const body = [
-    "Hello Urban Edge Real Estate,",
+    "Hello UrbanEdge Real Estate,",
     "",
     "I have completed the Realtor / Sales Partner Registration form.",
     `Application Reference: ${activeData.applicationNumber}`,
@@ -185,7 +185,7 @@ function createPdfDocument(data) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Urban Edge Realtor Registration - ${escapeHtml(data.applicationNumber)}</title>
+<title>UrbanEdge Realtor Registration - ${escapeHtml(data.applicationNumber)}</title>
 <style>
 @page{size:A4;margin:15mm}
 *{box-sizing:border-box}
@@ -208,7 +208,7 @@ body{font-family:Arial,Helvetica,sans-serif;color:#26332f;margin:0;background:#f
 </head>
 <body>
 <div class="header">
-  <h1>URBANEGDGE REAL ESTATE</h1>
+  <h1>URBANEDGE REAL ESTATE</h1>
   <p>REALTOR / SALES PARTNER REGISTRATION RECEIPT</p>
 </div>
 <div class="reference">
@@ -286,7 +286,7 @@ printBtn?.addEventListener("click", openPrintWindow);
 
 function registrationShareText(data) {
   return [
-    "URBANEGDGE REAL ESTATE",
+    "URBANEDGE REAL ESTATE",
     "Realtor / Sales Partner Application",
     "-----------------------------------",
     `Reference: ${data.applicationNumber}`,
@@ -311,7 +311,7 @@ sharePdf?.addEventListener("click", async function () {
   if (navigator.share) {
     try {
       await navigator.share({
-        title: "Urbanegdge Realtor Registration",
+        title: "UrbanEdge Realtor Registration",
         text: text
       });
     } catch (error) {
@@ -339,7 +339,7 @@ whatsappBtn?.addEventListener("click", function () {
 
   const whatsappNumber = "2349011157594";
   const message = [
-    "Hello Urbanegdge Real Estate,",
+    "Hello UrbanEdge Real Estate,",
     "",
     "I have successfully submitted my Realtor / Sales Partner Registration form.",
     `*Application Reference:* ${activeData.applicationNumber}`,
@@ -375,4 +375,4 @@ document.querySelectorAll('input[type="tel"]').forEach(function (input) {
 
 /* ========================= INITIALIZATION ================= */
 
-console.log("Urban Edge Realtor Registration System loaded successfully.");
+console.log("UrbanEdge Realtor Registration System loaded successfully.");

@@ -1,5 +1,5 @@
 /* =========================================================
-URBAN EDGE REAL ESTATE
+URBANEDGE REAL ESTATE
 PROPERTY VERIFICATION JAVASCRIPT
 ========================================================= */
 
@@ -550,5 +550,5 @@ PAGE READY
 ========================================================= */
 
 console.log(
-"Urban Edge Property Verification Page loaded successfully."
+"UrbanEdge Property Verification Page loaded successfully."
 );

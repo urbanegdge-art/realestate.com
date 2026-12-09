@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Allocation Letter Generator | Urban Edge Real Estate Ltd.</title>
+    <title>Allocation Letter Generator | UrbanEdge Real Estate Ltd.</title>
     
     <!-- CDNs for Icons, PDF Generation, QR Code, and Signature Canvas -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -427,7 +427,7 @@
     <!-- APP HEADER TOOLBAR -->
     <header class="app-header">
         <div class="brand-info">
-            <h1>URBAN EDGE REAL ESTATE LTD.</h1>
+            <h1>URBANEDGE REAL ESTATE LTD.</h1>
             <span>Allocations Admin</span>
         </div>
         <div class="action-bar">
@@ -538,9 +538,9 @@
                     <!-- HEADER -->
                     <div class="letter-header">
                         <div class="header-logo-container">
-                            <img src="../infor/logo 2.png" alt="Urban Edge Logo" class="header-logo">
+                            <img src="../infor/logo 2.png" alt="UrbanEdge Logo" class="header-logo">
                             <div class="header-titles">
-                                <h1>URBAN EDGE REAL ESTATE LTD.</h1>
+                                <h1>URBANEDGE REAL ESTATE LTD.</h1>
                                 <p>TRANSPARENCY • TRUST • PROFESSIONALISM</p>
                             </div>
                         </div>
@@ -600,7 +600,7 @@
                     <div class="body-paragraphs">
                         <p>Subsequently, you are responsible for the clearing of your land after allocation if you have not started building. However, we want to encourage you to start building so that the development of the estate will be fast.</p>
                         <p>Take note that we have free building plans that can help you with your building at market friendly prices. Kindly get back to our Customer Service department for how to start your building.</p>
-                        <p>Thank you for choosing <strong>URBAN EDGE REAL ESTATE LTD.</strong></p>
+                        <p>Thank you for choosing <strong>URBANEDGE REAL ESTATE LTD.</strong></p>
                     </div>
 
                     <!-- SIGNATURES & STAMP SEAL -->
@@ -622,7 +622,7 @@
 
                             <!-- DYNAMIC STAMP SEAL -->
                             <div class="stamp-seal">
-                                <span class="stamp-top">URBAN EDGE REAL ESTATE</span>
+                                <span class="stamp-top">URBANEDGE REAL ESTATE</span>
                                 <span class="stamp-center">★ VERIFIED ★</span>
                                 <span class="stamp-bottom">ALLOCATED SEAL</span>
                             </div>
@@ -635,7 +635,7 @@
                 <!-- FOOTER & QR CODE BARCODE -->
                 <div class="letter-footer">
                     <div class="footer-info">
-                        <strong>Urban Edge Real Estate Ltd.</strong> (Reg: 9389918)<br>
+                        <strong>UrbanEdge Real Estate Ltd.</strong> (Reg: 9389918)<br>
                         Head Office: Awka, Anambra State • Contact: +234 901 115 7594<br>
                         Official Allocation Document • Scan QR for authenticity verification
                     </div>
@@ -747,7 +747,7 @@
             const estateName = document.getElementById("inEstateName").value;
             const refNo = document.getElementById("inRefNo").value;
             
-            const text = encodeURIComponent(`Hello ${clientName},\n\nYour Physical Allocation Notification Letter from Urban Edge Real Estate Ltd. is ready!\n\nRef No: ${refNo}\nEstate: ${estateName}\n\nPlease contact us for further details.`);
+            const text = encodeURIComponent(`Hello ${clientName},\n\nYour Physical Allocation Notification Letter from UrbanEdge Real Estate Ltd. is ready!\n\nRef No: ${refNo}\nEstate: ${estateName}\n\nPlease contact us for further details.`);
             window.open(`https://wa.me/?text=${text}`, '_blank');
         }
 
@@ -757,8 +757,8 @@
             const estateName = document.getElementById("inEstateName").value;
             const refNo = document.getElementById("inRefNo").value;
 
-            const subject = encodeURIComponent(`Physical Allocation Notification - Urban Edge Real Estate (${clientName})`);
-            const body = encodeURIComponent(`Dear ${clientName},\n\nPlease find the details of your physical allocation letter below:\n\nReference Number: ${refNo}\nEstate: ${estateName}\n\nBest Regards,\nUrban Edge Real Estate Ltd.`);
+            const subject = encodeURIComponent(`Physical Allocation Notification - UrbanEdge Real Estate (${clientName})`);
+            const body = encodeURIComponent(`Dear ${clientName},\n\nPlease find the details of your physical allocation letter below:\n\nReference Number: ${refNo}\nEstate: ${estateName}\n\nBest Regards,\nUrbanEdge Real Estate Ltd.`);
             
             window.location.href = `mailto:?subject=${subject}&body=${body}`;
         }
@@ -769,7 +769,7 @@
             if (navigator.share) {
                 try {
                     await navigator.share({
-                        title: 'Allocation Letter - Urban Edge Real Estate',
+                        title: 'Allocation Letter - UrbanEdge Real Estate',
                         text: `Physical Allocation Notification for ${clientName}`,
                         url: window.location.href
                     });

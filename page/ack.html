@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>URBANEGDGE REAL ESTATE LTD - Formal Acknowledgment Letter Generator</title>
+  <title>URBANEDGE REAL ESTATE LTD - Formal Acknowledgment Letter Generator</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap');
@@ -205,10 +205,10 @@
           <!-- Company Letterhead Header -->
           <div class="flex justify-between items-start border-b-2 border-emerald-800 pb-4 mb-6">
             <div class="flex items-center gap-3">
-              <img src="../infor/logo.png" alt="URBANEGDGE Logo" class="h-20 w-auto object-contain" onerror="this.src='https://placehold.co/120x80/15803d/ffffff?text=URBANEGDGE'">
+              <img src="../infor/logo.png" alt="URBANEDGE Logo" class="h-20 w-auto object-contain" onerror="this.src='https://placehold.co/120x80/15803d/ffffff?text=URBANEDGE'">
             </div>
             <div class="text-right">
-              <h1 class="font-cinzel text-xl md:text-2xl font-bold text-emerald-800 tracking-wide">URBANEGDGE REAL ESTATE LTD.</h1>
+              <h1 class="font-cinzel text-xl md:text-2xl font-bold text-emerald-800 tracking-wide">URBANEDGE REAL ESTATE LTD.</h1>
               <p class="text-xs font-bold text-slate-700">RC Reg. No: 9389918</p>
               <p class="text-[11px] text-slate-600 leading-tight mt-1">
                 1st Floor, Ebube Dike Plaza, Off Goodwill Junction,<br>
@@ -240,7 +240,7 @@
           <div class="text-xs md:text-sm font-serif-doc text-slate-800 space-y-3.5 text-justify leading-relaxed">
             <p>Dear Sir/Madam,</p>
             <p>
-              We present our compliments to you on behalf of the Board and Management of <strong>URBANEGDGE REAL ESTATE LTD</strong>. We formally write to acknowledge receipt of payments made towards your real estate allocation as referenced above.
+              We present our compliments to you on behalf of the Board and Management of <strong>URBANEDGE REAL ESTATE LTD</strong>. We formally write to acknowledge receipt of payments made towards your real estate allocation as referenced above.
             </p>
             <p>
               Following a comprehensive reconciliation of records extracted from your issued <strong>Land Receipt</strong>, <strong>Documentation Receipt</strong>, and <strong>Proforma Invoice</strong>, we hereby confirm receipt of the financial considerations detailed in the table below:
@@ -298,14 +298,14 @@
             <p>
               This document serves as corporate confirmation that the total sum of <strong id="outTotalText" class="text-emerald-900">₦5,500,000.00</strong> has been successfully received and credited to our account. Final execution and physical handover of property title documents remain subject to settlement of the outstanding balance of <strong id="outBalanceText" class="text-red-700">₦500,000.00</strong>.
             </p>
-            <p>We appreciate your patronage and commitment to <strong>URBANEGDGE REAL ESTATE LTD</strong>.</p>
+            <p>We appreciate your patronage and commitment to <strong>URBANEDGE REAL ESTATE LTD</strong>.</p>
           </div>
         </div>
 
         <!-- Closing & Signatures Section -->
         <div class="mt-8 pt-4 border-t border-slate-200">
           <p class="text-xs text-slate-700">Yours faithfully,</p>
-          <p class="text-xs font-bold text-emerald-900 mb-6">For: URBANEGDGE REAL ESTATE LTD.</p>
+          <p class="text-xs font-bold text-emerald-900 mb-6">For: URBANEDGE REAL ESTATE LTD.</p>
 
           <div class="grid grid-cols-2 gap-8 items-end">
             
@@ -538,7 +538,7 @@
       const barcodeUrl = `https://bwipjs-api.metafloor.com/?bcid=code128&text=${encodeURIComponent(refNo)}&scale=2&height=10&textsize=0`;
       document.getElementById('barcodeImg').src = barcodeUrl;
 
-      const qrPayload = `URBANEGDGE REAL ESTATE\nRef: ${refNo}\nTrackID: ${trackId}\nSubscriber: ${client}\nPaid: NGN ${totalReceived}\nBalance: NGN ${balance}`;
+      const qrPayload = `URBANEDGE REAL ESTATE\nRef: ${refNo}\nTrackID: ${trackId}\nSubscriber: ${client}\nPaid: NGN ${totalReceived}\nBalance: NGN ${balance}`;
       const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(qrPayload)}`;
       document.getElementById('qrImg').src = qrUrl;
     }

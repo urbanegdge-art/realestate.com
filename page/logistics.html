@@ -26,6 +26,18 @@
       }
     }
   </script>
+
+
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function(OneSignal) {
+    await OneSignal.init({
+      appId: "ee728151-8170-4c00-ac9c-a0e5d6f32f6d",
+    });
+  });
+</script>
+
   <style>
     .glass-card {
       background: rgba(255, 255, 255, 0.95);

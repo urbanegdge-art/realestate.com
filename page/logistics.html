@@ -593,7 +593,7 @@
   </div>
 
   
-   <!-- UrbanEdge SPIN-TO-WIN POPUP -->
+   <!-- UrbanEdge SPIN-TO-WIN POPUP 
 <div class="go-spin-overlay" id="goSpinOverlay" role="dialog" aria-modal="true" aria-labelledby="goSpinTitle" hidden>
   <div class="go-spin-modal">
     <button class="go-spin-close" id="goSpinClose" type="button" aria-label="Close popup">&times;</button>
@@ -606,7 +606,7 @@
       <div class="go-wheel-pointer"></div>
       <div class="go-wheel-rotator" id="goWheelRotator">
         <canvas id="goWheelCanvas" width="270" height="270"></canvas>
-        <!-- CSS-Animated Gift Icons Layer (rotates with wheel) -->
+        <!-- CSS-Animated Gift Icons Layer (rotates with wheel) 
         <div class="go-wheel-icons" id="goWheelIcons" aria-hidden="true"></div>
       </div>
       <div class="go-wheel-hub">SPIN</div>
@@ -647,7 +647,7 @@
   </div>
 </div>
 
-<div class="go-balloon-layer" id="goBalloonLayer"></div>
+<div class="go-balloon-layer" id="goBalloonLayer"></div> -->
 
 
 
@@ -712,13 +712,13 @@ document.addEventListener("DOMContentLoaded", function () {
   const CLAIM_WHATSAPP_NUMBER = "2349011157594";
   const VERIFY_WHATSAPP_NUMBER = "2348113232008";
 
-  // 6 Slices — 50% Party Invite, 10% each for the other 5 gifts (Total = 1.00)
+  // Solar prizes remain visible as dummy slices but are not eligible to win.
   const slices = [
     {
       label: "Year Fiesta\nInvite Card",
       fullName: "End-of-Year Fiesta VIP Invitation Card",
       icon: "🎟️",
-      weight: 0.50,
+      weight: 0.625,
       color: "#b91c1c",
       text: "#ffffff"
     },
@@ -726,7 +726,7 @@ document.addEventListener("DOMContentLoaded", function () {
       label: "Food\nItems",
       fullName: "Festive Food Items Package",
       icon: "🎁",
-      weight: 0.10,
+      weight: 0.125,
       color: "#047857",
       text: "#ffffff"
     },
@@ -734,7 +734,7 @@ document.addEventListener("DOMContentLoaded", function () {
       label: "Recharge\nCard",
       fullName: "Instant Airtime Recharge Card",
       icon: "📱",
-      weight: 0.10,
+      weight: 0.125,
       color: "#d97706",
       text: "#ffffff"
     },
@@ -742,7 +742,7 @@ document.addEventListener("DOMContentLoaded", function () {
       label: "Cash\nPrize",
       fullName: "Instant Cash Prize",
       icon: "💵",
-      weight: 0.10,
+      weight: 0.125,
       color: "#1e3a8a",
       text: "#ffffff"
     },
@@ -750,7 +750,8 @@ document.addEventListener("DOMContentLoaded", function () {
       label: "Solar\nRefrigerator",
       fullName: "Brand New Solar Refrigerator",
       icon: "❄️",
-      weight: 0.10,
+      weight: 0,
+      isDummy: true,
       color: "#0f766e",
       text: "#ffffff"
     },
@@ -758,7 +759,8 @@ document.addEventListener("DOMContentLoaded", function () {
       label: "Solar\nFan",
       fullName: "Rechargeable Solar Fan",
       icon: "🌀",
-      weight: 0.10,
+      weight: 0,
+      isDummy: true,
       color: "#7c2d12",
       text: "#ffffff"
     }
@@ -766,8 +768,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const sliceCount = slices.length;
   const arc = (2 * Math.PI) / sliceCount;
-  const degPerSlice = 360 / sliceCount; // 60deg
+  const degPerSlice = 360 / sliceCount;
+  const totalWeight = slices.reduce((total, slice) => total + (slice.isDummy ? 0 : slice.weight), 0);
   const radius = canvas.width / 2;
+
+  function getSliceCenterDegrees(index) {
+    return index * degPerSlice + degPerSlice / 2;
+  }
 
   // Draw the wheel & place CSS-animated gift icons on each slice
   function drawWheel() {
@@ -776,16 +783,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     for (let i = 0; i < sliceCount; i++) {
       const angle = i * arc;
+      const sliceArc = arc;
       ctx.beginPath();
       ctx.fillStyle = slices[i].color;
       ctx.moveTo(radius, radius);
-      ctx.arc(radius, radius, radius, angle, angle + arc);
+      ctx.arc(radius, radius, radius, angle, angle + sliceArc);
       ctx.closePath();
       ctx.fill();
 
       ctx.save();
       ctx.translate(radius, radius);
-      ctx.rotate(angle + arc / 2);
+      ctx.rotate(angle + sliceArc / 2);
       ctx.textAlign = "right";
       ctx.fillStyle = slices[i].text;
       ctx.font = "bold 10.5px system-ui, sans-serif";
@@ -797,10 +805,9 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       ctx.restore();
 
-      const midDeg = i * degPerSlice + degPerSlice / 2;
       const iconBadge = document.createElement("div");
       iconBadge.className = "go-slice-icon";
-      iconBadge.style.setProperty("--angle", `${midDeg}deg`);
+      iconBadge.style.setProperty("--angle", `${getSliceCenterDegrees(i)}deg`);
       iconBadge.style.setProperty("--delay", `${(i * 0.25).toFixed(2)}s`);
       iconBadge.innerHTML = `<span>${slices[i].icon}</span>`;
       wheelIcons.appendChild(iconBadge);
@@ -809,11 +816,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
   drawWheel();
 
-  // Weighted random picker (50% Year Fiesta Invite, 10% each for the other 5 gifts)
+  // Weighted random picker; solar prizes are not eligible.
   function pickWeightedSliceIndex() {
-    const rand = Math.random();
+    const rand = Math.random() * totalWeight;
     let cumulative = 0;
     for (let i = 0; i < slices.length; i++) {
+      if (slices[i].isDummy) continue;
       cumulative += slices[i].weight;
       if (rand < cumulative) {
         return i;
@@ -874,8 +882,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const wonSlice = slices[winningIndex];
     wonPrizeName = wonSlice.fullName;
 
-    const sliceCenterDeg = winningIndex * degPerSlice + degPerSlice / 2;
-    const randomOffsetWithinSlice = (Math.random() - 0.5) * 24;
+    const sliceCenterDeg = getSliceCenterDegrees(winningIndex);
+    const randomOffsetWithinSlice = (Math.random() - 0.5) * degPerSlice * 0.8;
     const landingAngle = (270 - sliceCenterDeg + randomOffsetWithinSlice + 360) % 360;
     const fullSpins = 6 * 360;
     const targetAngle = fullSpins + landingAngle;
